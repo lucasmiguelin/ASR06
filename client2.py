@@ -1,6 +1,6 @@
 import sys, Ice
 import Demo
- 
+
 communicator = Ice.initialize(sys.argv)
 
 base1 = communicator.stringToProxy("SimplePrinter1:tcp -h 34.203.80.210 -p 5678")
@@ -15,4 +15,8 @@ print(rep)
 rep = printer2.printString("Hello World from printer2!")
 print(rep)
 
-communicator.waitForShutdown()
+print(printer1.toUpper("hello from printer1"))
+print(printer2.countWords("one two three four"))
+print(printer1.sum(5, 7))
+
+communicator.destroy()

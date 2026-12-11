@@ -24,3 +24,43 @@ sudo apt-get install python3-zeroc-ice
 sudo apt-get install zeroc-ice-compilers
 ```
 Note: This code is exactly as in Example 3.21 of Maarten van Steen's book.
+
+## Novos métodos
+
+Além do `printString` original, a interface `Printer` (em `Printer.ice`) ganhou três métodos:
+
+| Método                       | O que faz                          | Exemplo                                      |
+|------------------------------|------------------------------------|----------------------------------------------|
+| `string toUpper(string s)`   | devolve o texto em maiúsculas      | `toUpper("Hello World!")` → `HELLO WORLD!`   |
+| `int countWords(string s)`   | conta as palavras do texto         | `countWords("Sistemas distribuidos com Ice")` → `4` |
+| `int sum(int a, int b)`      | soma dois inteiros                 | `sum(20, 22)` → `42`                         |
+
+Os métodos foram implementados nos servidores (`server.py` e `server2.py`) e chamados nos clientes
+(`client.py` e `client2.py`).
+
+O código da pasta `Demo/` foi gerado a partir de `Printer.ice` com o `slice2py` do **Ice 3.8**.
+Ao alterar o `Printer.ice`, ou ao usar o Ice 3.7, gere o código de novo:
+
+```
+slice2py Printer.ice
+```
+
+## Como executar
+
+Troque o IP `34.203.80.210` nos clientes pelo IP da máquina do servidor (ou `127.0.0.1` para testar localmente).
+
+```
+python3 server.py      # terminal 1
+python3 client.py      # terminal 2
+```
+
+Saída do cliente:
+
+```
+Hello World!*
+HELLO WORLD!
+4
+42
+```
+
+Para o exemplo com dois objetos no mesmo servidor, use `server2.py` e `client2.py`.

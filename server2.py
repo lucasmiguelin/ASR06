@@ -1,15 +1,27 @@
 import sys, Ice
 import Demo
- 
+
 class PrinterI(Demo.Printer):
     def __init__(self, t):
         self.t = t
-        
+
     def printString(self, s, current=None):
         print(self.t, s)
         return s + "*"
 
-communicator = Ice.initialize(sys.argv) 
+    def toUpper(self, s, current=None):
+        print(self.t, "toUpper:", s)
+        return s.upper()
+
+    def countWords(self, s, current=None):
+        print(self.t, "countWords:", s)
+        return len(s.split())
+
+    def sum(self, a, b, current=None):
+        print(self.t, "sum:", a, b)
+        return a + b
+
+communicator = Ice.initialize(sys.argv)
 
 adapter = communicator.createObjectAdapterWithEndpoints("SimpleAdapter", "default -p 5678")
 object1 = PrinterI("Object1 says:")
